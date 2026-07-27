@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-build_narrative_report.py — the comprehensive, educational Phase 1 report.
+build_narrative_report.py — the comprehensive, educational benchmark report.
 
-Unlike build_report.py (the tight leadership dashboard), this produces a
+Unlike build_report.py (the tight interactive dashboard), this produces a
 long-form "one-stop-shop" document: the synthetic-data landscape, the tools and
 datasets explored and which were picked (with explanations), the methodology,
 the results, and next steps. It reads results/registry.parquet for every number,
 so it stays a pure function of the data — re-run after scoring to refresh.
 
-Output: reports/pdf/phase1_comprehensive_report.pdf (via headless Edge)
+Output: reports/pdf/comprehensive_report.pdf (via headless Edge)
         reports/html/comprehensive.html (the source, self-contained)
 
 Usage:
@@ -29,7 +29,7 @@ import pandas as pd
 BENCH = Path(__file__).resolve().parents[1]
 REGISTRY = BENCH / "results" / "registry.parquet"
 HTML_OUT = BENCH / "reports" / "html" / "comprehensive.html"
-PDF_OUT = BENCH / "reports" / "pdf" / "phase1_comprehensive_report.pdf"
+PDF_OUT = BENCH / "reports" / "pdf" / "comprehensive_report.pdf"
 
 TOOL_ORDER = ["sdv_gaussiancopula", "sdv_ctgan", "synthcity_tvae", "mostlyai_argn",
               "mostlyai_argn_dp", "baseline_smotenc", "baseline_independent"]
@@ -225,7 +225,7 @@ def main():
 
 # ============================ the document ================================== #
 TEMPLATE = r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>Synthetic Data Generation — Phase 1 Comprehensive Report</title>
+<title>Synthetic Data Generation — Tabular Benchmark (Comprehensive Report)</title>
 <style>
   @page {{ size: A4; margin: 18mm 16mm; }}
   :root {{
@@ -286,11 +286,11 @@ TEMPLATE = r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
   <div class="top">
     <div class="muted" style="font-size:11pt;letter-spacing:.14em;text-transform:uppercase">Synthetic Data Generation · Tooling Benchmark</div>
     <div class="rule"></div>
-    <h1>Phase&nbsp;1 — Proof of Value<br>on Tabular Enterprise Data</h1>
+    <h1>A Comparative Benchmark<br>of Tabular Synthetic Data</h1>
     <p class="lede" style="max-width:150mm">A free, CPU-only, fully reproducible evaluation of open
     synthetic-data generators across three public enterprise-shaped datasets — measuring whether
     synthetic data is <b>faithful</b>, <b>useful</b>, <b>safe</b>, and <b>rule-compliant</b> enough
-    to justify a funded Phase&nbsp;2.</p>
+    to trust for analytics, ML augmentation, and safe data sharing.</p>
   </div>
   <div>
     <div class="grid2" style="max-width:150mm">
@@ -308,8 +308,8 @@ TEMPLATE = r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <div class="sec">
 <h2>Executive summary</h2>
 <p class="lede">Synthetic data lets an organization share and augment its most valuable, most
-restricted datasets without exposing the real records behind them. This phase tested that promise
-empirically — on our own hardware, at zero licence cost — against a deliberately broad slate of
+restricted datasets without exposing the real records behind them. This study tested that promise
+empirically — on a CPU laptop, at zero licence cost — against a deliberately broad slate of
 tools and three datasets chosen to stress different enterprise concerns: privacy, class imbalance,
 and business-rule compliance.</p>
 <div class="grid2">
@@ -324,16 +324,16 @@ and business-rule compliance.</p>
   Any "real" tool must beat both — and the deep models do.</div>
   <div class="card"><b>The asset compounds.</b> The harness, evaluation protocol, and this
   auto-generated report are reusable. Adding a tool is one file; adding a dataset is one entry.
-  Phase&nbsp;2 inherits all of it.</div>
+  Extending it to new modalities inherits all of it.</div>
 </div>
 <h3>Contents</h3>
 <ol class="toc">
   <li><b>The synthetic-data landscape</b> — what SDG is and the families of methods</li>
-  <li><b>Tools</b> — the full slate considered, which we picked for Phase&nbsp;1, and why</li>
+  <li><b>Tools</b> — the full slate considered, which we picked, and why</li>
   <li><b>Datasets</b> — the candidates, the three we picked, and what each stresses</li>
   <li><b>Methodology</b> — splits, the four metric families, evaluators, reproducibility</li>
   <li><b>Results</b> — fidelity, utility, privacy, the DP dial, the fraud vignette, compliance, cost</li>
-  <li><b>Next steps</b> — the Phase&nbsp;2 ask</li>
+  <li><b>Next steps</b> — beyond tabular data</li>
 </ol>
 </div>
 
@@ -347,7 +347,7 @@ software testing, and cross-border or cross-partner data sharing can proceed on 
 the signal but not the individuals.</p>
 
 <p>No single algorithm dominates — the field is a set of method families with different fidelity,
-speed, and privacy trade-offs. Phase&nbsp;1 deliberately samples across them so the comparison is
+speed, and privacy trade-offs. This benchmark deliberately samples across them so the comparison is
 representative rather than a single-vendor bake-off.</p>
 
 <div class="grid2">
@@ -368,7 +368,7 @@ representative rather than a single-vendor bake-off.</p>
   points lie on segments between real records. <span class="muted">Here: SMOTE-NC.</span></div>
   <div class="card"><h4>Rule-based & LLM-driven</h4>Hand-specified schemas (dbldatagen) or
   LLM-authored columns (NeMo Data Designer) generate data <i>from scratch</i> rather than learning
-  it — valuable for text/scale, out of scope for learned-fidelity here. <span class="muted">Phase&nbsp;2.</span></div>
+  it — valuable for text/scale, out of scope for learned-fidelity here. <span class="muted">Future work.</span></div>
 </div>
 
 <div class="callout"><b>Two orthogonal ideas people conflate.</b> <i>Fidelity</i> (does synthetic
@@ -381,12 +381,12 @@ business rules?). Section&nbsp;4 makes each measurable.</div>
 <!-- ============================ 2. TOOLS ============================ -->
 <div class="pagebreak"></div>
 <h2>2&nbsp;&nbsp;Tools — considered, picked, and why</h2>
-<p class="lede">The selection principle for Phase&nbsp;1: cover the method families above with tools
+<p class="lede">The selection principle for this benchmark: cover the method families above with tools
 that are <b>free</b>, <b>open</b> or free-tier, and <b>CPU-runnable</b>, plus two mandatory
 baselines that keep the deep models honest. Paid, GPU-only, or credentialed tools are named here
-for completeness and deferred to Phase&nbsp;2.</p>
+for completeness and deferred to future work.</p>
 
-<h3>Picked for Phase&nbsp;1</h3>
+<h3>Picked for this benchmark</h3>
 <div>
   <span class="tag pick">SDV GaussianCopula</span><span class="tag pick">SDV CTGAN</span>
   <span class="tag pick">synthcity TVAE</span><span class="tag pick">MOSTLY AI ARGN</span>
@@ -406,7 +406,7 @@ the GAN family; epochs capped at 100 to stay within the CPU budget.</p>
 
 <h4>synthcity TVAE &nbsp;<span class="muted">— VAE · Apache-2.0 (van der Schaar lab)</span></h4>
 <p>A tabular variational autoencoder, accessed through the synthcity research library (which also
-opens a path to diffusion and other models in Phase&nbsp;2). Represents the VAE family and gives a
+opens a path to diffusion and other models in future work). Represents the VAE family and gives a
 neutral third academic implementation alongside the two vendors.</p>
 
 <h4>MOSTLY AI TabularARGN &nbsp;<span class="muted">— autoregressive · Apache-2.0 SDK, local mode</span></h4>
@@ -430,7 +430,7 @@ vignette.</p>
 cross-column correlation by construction. Any tool that can't clearly beat this on joint-distribution
 metrics is broken. It is the floor the whole comparison is anchored to.</p>
 
-<h3>Considered but deferred to Phase&nbsp;2</h3>
+<h3>Considered but deferred to future work</h3>
 <div>
   <span class="tag defer">NVIDIA NeMo Safe Synthesizer — GPU microservice</span>
   <span class="tag defer">YData SDK — breadth check</span>
@@ -440,8 +440,8 @@ metrics is broken. It is the floor the whole comparison is anchored to.</p>
   <span class="tag defer">Gretel — paid SaaS</span>
 </div>
 <p class="foot">Deferred because each needs a GPU, a paid tier, cloud credentials, or an LLM endpoint —
-none compatible with the $0 / CPU Phase&nbsp;1 budget. The harness already carries adapter stubs for
-several, so enabling them in Phase&nbsp;2 is configuration, not new engineering.</p>
+none compatible with the $0 / CPU budget of this benchmark. The harness already carries adapter stubs
+for several, so enabling them later is configuration, not new engineering.</p>
 
 <!-- ============================ 3. DATASETS ============================ -->
 <div class="pagebreak"></div>
@@ -449,7 +449,7 @@ several, so enabling them in Phase&nbsp;2 is configuration, not new engineering.
 <p class="lede">Three public, openly-licensed, tabular datasets were chosen so that between them they
 exercise the concerns an enterprise actually cares about: sharing person-level data safely, fixing
 extreme class imbalance, and respecting operational business rules. All three are single-table
-("T1"); relational and time-series data are a Phase&nbsp;2 axis.</p>
+("T1"); relational and time-series data are a future-work axis.</p>
 
 <h3>Adult / Census Income <span class="dsstat">· cross-industry · UCI · CC BY 4.0 · ~48,842 rows · 14 cols · target: income &gt;$50K</span></h3>
 <p><b>Why it's here — "share analyst-ready data without exposing people."</b> The universal tabular
@@ -474,7 +474,7 @@ discount rate in [0,1], profit ratio in [−1,1], non-negative shipping days) th
 target-leaking columns are dropped before synthesis for an honest utility test.</p>
 
 <div class="callout"><b>Datasets considered and deferred.</b> Relational/multi-table (Berka banking,
-Rossmann retail) and time-series belong to Phase&nbsp;2's relational track; credentialed healthcare
+Rossmann retail) and time-series belong to a future relational track; credentialed healthcare
 data (e.g. MIMIC) needs access agreements incompatible with a $0 open benchmark. The three chosen
 maximize concern-coverage per dollar and per CPU-hour.</div>
 
@@ -498,14 +498,14 @@ number traces back to a pinned dataset and a fixed seed.</p>
       this report is a pure function of it. Re-running any experiment refreshes the report with no
       manual edits.</li>
   <li><b>Grounded cost.</b> Wall-clock fit/sample time and peak memory are recorded per run, so
-      Phase&nbsp;2 cloud estimates rest on measured laptop numbers.</li>
+      later scale-up estimates rest on measured laptop numbers.</li>
 </ul>
 
 <h3>4.2&nbsp;&nbsp;Compute budget (why the caps exist)</h3>
 <p>Everything runs on a 16&nbsp;GB CPU laptop at $0. Deep models subsample to ≤50,000 training rows
 on the large datasets; CTGAN epochs are capped at 100; MOSTLY AI uses a bounded sample size. These
 caps are recorded in each run's manifest so they are visible, not hidden — and they are exactly the
-constraints Phase&nbsp;2 lifts.</p>
+constraints a GPU-enabled setup lifts.</p>
 
 <h3>4.3&nbsp;&nbsp;The four metric families</h3>
 <table>
@@ -617,9 +617,9 @@ Every generator delivers a large recall lift — the clearest "so what" for a bu
 <table><tbody>{comp_rows}</tbody></table>
 <p class="foot">Learned and statistical tools mostly respect the rules; the DP model's added noise
 lowers compliance — another facet of the privacy/utility trade-off, and an argument for rule-aware
-post-processing in Phase&nbsp;2.</p>
+post-processing in future work.</p>
 
-<h3>5.8&nbsp;&nbsp;Cost (grounding for Phase&nbsp;2 estimates)</h3>
+<h3>5.8&nbsp;&nbsp;Cost (grounding for scale-up estimates)</h3>
 <div class="grid2">
 <div>
 <table>
@@ -630,43 +630,44 @@ post-processing in Phase&nbsp;2.</p>
 <div class="card"><b>Total measured fit time so far:</b> {total_fit_h} CPU-hours for the grid.
 The deep models dominate (minutes-to-hours each on CPU); the statistical and baseline tools are
 seconds. On a single cloud GPU node the same models are minutes, not hours — which is precisely
-what Phase&nbsp;2 buys: 10× the models and seeds in less wall-clock.</div>
+what a GPU-enabled setup buys: 10× the models and seeds in less wall-clock.</div>
 </div>
 
 <!-- ============================ 6. NEXT STEPS ============================ -->
 <div class="pagebreak"></div>
-<h2>6&nbsp;&nbsp;Next steps — the Phase&nbsp;2 ask</h2>
-<p class="lede">Phase&nbsp;1 proves the method and the winning tools on a laptop. Phase&nbsp;2 funds
-what a laptop cannot do, on the same harness, registry, and reporting pipeline — scale, not
-invention.</p>
+<h2>6&nbsp;&nbsp;Next steps — beyond tabular data</h2>
+<p class="lede">This benchmark establishes the method and the winning tools for single-table tabular
+data on CPU. The natural next steps go beyond it — reusing the <em>same</em> harness, registry, and
+reporting pipeline, so what follows is throughput on a proven pipeline, not new invention.</p>
 
-<h3>What Phase&nbsp;2 adds</h3>
+<h3>What comes next</h3>
 <div class="grid2">
-  <div class="card"><h4>Bigger models, full budgets</h4>GPU-scale training (NeMo Safe Synthesizer,
-  full-epoch CTGAN/TVAE, diffusion) with no subsampling caps — the ceiling this phase deliberately
-  left on the table.</div>
+  <div class="card"><h4>Bigger models, full budgets</h4>GPU-scale training (hosted safe-synthesizer
+  services, full-epoch CTGAN/TVAE, diffusion) with no subsampling caps — the ceiling this benchmark
+  deliberately left on the table to stay CPU-only.</div>
   <div class="card"><h4>New modalities</h4>Relational / multi-table and time-series (SDV HMA, PAR),
-  then text and Q&amp;A generation with LLMs — the tracks this phase scaffolds but does not run.</div>
+  then text and Q&amp;A generation with LLMs — the tracks this repository already scaffolds but does
+  not yet run.</div>
   <div class="card"><h4>Deeper privacy</h4>A differential-privacy ε sweep to chart the full
   privacy–utility curve, plus stronger membership-inference and attribute-inference attacks.</div>
-  <div class="card"><h4>Enterprise data</h4>Credentialed, in-domain datasets under proper access
+  <div class="card"><h4>In-domain data</h4>Credentialed, domain-specific datasets under proper access
   agreements, with the same four-family scorecard and per-use-case tool recommendations.</div>
 </div>
 
-<h3>Why it's low-risk</h3>
+<h3>Why it extends cleanly</h3>
 <ul>
   <li>The evaluation protocol, harness, and this auto-generated report are <b>already built and
       validated</b> on real tools and real data.</li>
-  <li>Cost is <b>grounded in measured laptop time</b> ({total_fit_h} CPU-hours for this grid), not
-      guessed — cloud estimates extrapolate from real numbers.</li>
-  <li>Adding a tool is one adapter file; adding a dataset is one catalog entry. Phase&nbsp;2 is
-      throughput on a proven pipeline.</li>
+  <li>Cost is <b>grounded in measured CPU time</b> ({total_fit_h} CPU-hours for this grid), so
+      scale-up estimates extrapolate from real numbers rather than guesses.</li>
+  <li>Adding a tool is one adapter file; adding a dataset is one catalog entry — extending the
+      benchmark is configuration, not engineering.</li>
 </ul>
 
 <div class="callout"><b>The recommendation.</b> Adopt MOSTLY AI's autoregressive model as the default
 tabular synthesizer (best all-round fidelity, utility, and privacy at $0), keep the DP variant for
-regulated sharing, and fund Phase&nbsp;2 to extend this exact harness to GPU-scale models, new
-modalities, and in-domain enterprise data.</div>
+regulated sharing, and extend this same harness to GPU-scale models, new modalities, and in-domain
+data as needs grow.</div>
 
 <p class="foot" style="margin-top:16pt">End of report · generated {gen} from <code>results/registry.parquet</code>
 · companion interactive dashboard at <code>reports/html/index.html</code>.</p>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-make_splits.py — deterministic, stratified train/holdout splits for Phase 1.
+make_splits.py — deterministic, stratified train/holdout splits.
 
 Why this exists: every tool must be trained on the *same* rows and evaluated
 against the *same* unseen holdout, or the comparison is meaningless. This script

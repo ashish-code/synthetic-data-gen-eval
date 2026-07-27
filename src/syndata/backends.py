@@ -1,4 +1,4 @@
-"""Benchmark backend-id resolution (07_Benchmark Phase 1).
+"""Benchmark backend-id resolution.
 
 The benchmark's experiment configs reference tool backends by dotted id
 (e.g. ``sdv.ctgan``, ``mostlyai.tabular_argn``, ``baseline.smote_nc``).

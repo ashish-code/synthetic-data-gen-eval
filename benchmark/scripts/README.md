@@ -1,8 +1,8 @@
-# scripts/ — Phase 1 run order
+# scripts/ — run order
 
-These scripts turn the three raw datasets into a scored, reportable bake-off.
-Run them **on your machine** in your `syndata` venv (Python 3.12) — the cloud
-sandbox can't reach Kaggle/UCI and has no GPU, but none of Phase 1 needs one.
+These scripts turn the three raw datasets into a scored, reportable benchmark.
+Run them in your project venv (Python 3.11/3.12). Everything is CPU-only — no GPU
+required.
 
 > Everything here is **$0** and CPU-only. Prereqs: `pip install pyyaml pandas pyarrow kaggle`
 > plus the synthesizer libs (`sdv`, `mostlyai`, `synthcity`, `imbalanced-learn`) and
@@ -13,7 +13,7 @@ sandbox can't reach Kaggle/UCI and has no GPU, but none of Phase 1 needs one.
 ```
 1. download_data.py   raw datasets  -> data/raw/         (+ sha256 into catalog.yaml)
 2. make_splits.py     raw           -> data/splits/      (train/holdout + manifest.json)
-3. gen_configs.py     phase1_matrix -> configs/*.yaml    (21 experiment configs)
+3. gen_configs.py     experiment_matrix -> configs/*.yaml (21 experiment configs)
 4. <syndata harness>  configs       -> runs/<run_id>/    (synthetic data + per-run metrics)
 5. build_report.py    registry      -> reports/          (interactive HTML + PDF)
 ```
@@ -49,7 +49,7 @@ python scripts/gen_configs.py              # expand the matrix
 python scripts/gen_configs.py --list       # preview names only
 ```
 
-Edit `configs/phase1_matrix.yaml` (the grid), then regenerate — never hand-edit
+Edit `configs/experiment_matrix.yaml` (the grid), then regenerate — never hand-edit
 the `<dataset>__<tool>.yaml` outputs (they're overwritten). Current grid:
 **3 datasets × 7 tools × 3 seeds**. Tools: `sdv_gaussiancopula`, `sdv_ctgan`,
 `mostlyai_argn`, `mostlyai_argn_dp` (the privacy-dial demo), `synthcity_tvae`,

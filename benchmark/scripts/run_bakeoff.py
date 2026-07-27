@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-run_bakeoff.py — Phase 1 step 4: fit each backend on a split's train, sample
-synthetic rows, and write runs/<run_id>/{synthetic/,metrics/,logs/,manifest.json}.
+run_bakeoff.py — fit each backend on a split's train, sample synthetic rows,
+and write runs/<run_id>/{synthetic/,metrics/,logs/,manifest.json}.
 
 One run_id per (experiment config x seed):  <dataset>__<tool>__s<seed>
 Resumable: a run whose manifest says status=ok is skipped (use --force to redo).

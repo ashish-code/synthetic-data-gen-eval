@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-download_data.py — Phase 1 data acquisition (run on YOUR machine, not the sandbox).
+download_data.py — data acquisition (run on your machine, with network access).
 
 Reads ../data/catalog.yaml, downloads each dataset into data/raw/ (immutable),
 computes a sha256 per file, and writes those hashes back into catalog.yaml so
@@ -48,7 +48,7 @@ def sha256_of(path: Path, chunk: int = 1 << 20) -> str:
 def http_get(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     print(f"  GET {url}")
-    req = Request(url, headers={"User-Agent": "phase1-benchmark/1.0"})
+    req = Request(url, headers={"User-Agent": "sdg-benchmark/1.0"})
     with urlopen(req, timeout=120) as r, open(dest, "wb") as out:
         while True:
             buf = r.read(1 << 20)

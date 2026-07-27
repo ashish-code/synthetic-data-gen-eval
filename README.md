@@ -2,7 +2,7 @@
 
 **A reproducible, tool-neutral benchmark for tabular synthetic-data generation (SDG) — with a pluggable evaluation harness underneath it.**
 
-### ▶ [Live dashboard](https://ashish-code.github.io/synthetic-data-gen-eval/) · 📄 [Comprehensive report (PDF)](benchmark/reports/pdf/phase1_comprehensive_report.pdf)
+### ▶ [Live dashboard](https://ashish-code.github.io/synthetic-data-gen-eval/) · 📄 [Comprehensive report (PDF)](benchmark/reports/pdf/comprehensive_report.pdf)
 
 [![Interactive benchmark dashboard — stat tiles and the privacy–utility Pareto chart](docs/assets/dashboard-preview.png)](https://ashish-code.github.io/synthetic-data-gen-eval/)
 
@@ -40,7 +40,7 @@ Mean across the three datasets and three seeds (higher fidelity/utility is bette
 
 ### 📊 Reports
 
-- **[Comprehensive report (PDF)](benchmark/reports/pdf/phase1_comprehensive_report.pdf)** — the one-stop-shop: the SDG landscape, tools & datasets explained, methodology, full results, and roadmap. *(Renders inline on GitHub.)*
+- **[Comprehensive report (PDF)](benchmark/reports/pdf/comprehensive_report.pdf)** — the one-stop-shop: the SDG landscape, tools & datasets explained, methodology, full results, and next steps. *(Renders inline on GitHub.)*
 - **[Interactive dashboard (HTML)](benchmark/reports/html/index.html)** — a self-contained Chart.js dashboard with the privacy–utility Pareto frontier and TSTR-gap bars. *(Download & open locally, or view raw — GitHub shows HTML as source.)*
 
 Both are **pure functions of [`benchmark/results/registry.parquet`](benchmark/results/registry.parquet)** — re-run scoring and they refresh with zero manual edits.
@@ -90,7 +90,7 @@ synthetic-data-gen-eval/
 │   └── cli.py                # python -m syndata {run,report,list}
 ├── benchmark/                # the reproducible campaign (see benchmark/README.md)
 │   ├── data/catalog.yaml     # dataset registry + sha256 (raw data gitignored)
-│   ├── configs/              # phase1_matrix.yaml → 21 generated experiment YAMLs
+│   ├── configs/              # experiment_matrix.yaml → 21 generated experiment YAMLs
 │   ├── scripts/              # download · split · gen-configs · run · score · build-report
 │   ├── results/registry.parquet   # the scored source of truth (committed)
 │   └── reports/              # interactive dashboard + comprehensive PDF
@@ -123,15 +123,15 @@ Install extras per tool to avoid dependency conflicts: `.[synthcity]` (dedicated
 
 Raw data immutable + sha256-checked · one deterministic split (seed 42) recorded per manifest · fixed model seeds `[42, 43, 44]` for variance bands · append-only `registry.parquet` · the reports are a pure function of it. Per-run wall-clock and peak memory are recorded so scale-up estimates rest on measured numbers (~88 CPU-hours for the full grid).
 
-## Roadmap
+## Beyond tabular — future work
 
-Phase 1 (this repo) proves the method and the winning tools on a CPU laptop. A GPU-enabled phase would extend the *same* harness, registry, and reporting pipeline to:
+This repository establishes the method and the winning tools for single-table tabular data on CPU. The natural next steps reuse the *same* harness, registry, and reporting pipeline to go further:
 
 - **Larger models, full budgets** — GPU-scale training with no subsampling caps (full-epoch CTGAN/TVAE, diffusion, hosted safe-synthesizer services).
 - **New modalities** — relational / multi-table and time-series (SDV HMA/PAR), then LLM-driven text and Q&A generation (the `tracks/` scaffolds).
 - **Deeper privacy** — a differential-privacy ε sweep to chart the full privacy–utility curve, plus stronger membership- and attribute-inference attacks.
 
-Adding a tool is one adapter file; adding a dataset is one catalog entry — the next phase is throughput on a proven pipeline, not new engineering.
+Adding a tool is one adapter file; adding a dataset is one catalog entry — extending the benchmark is throughput on a proven pipeline, not new engineering.
 
 ## License
 

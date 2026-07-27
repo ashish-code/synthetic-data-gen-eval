@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-score_runs.py — Phase 1 step 5a: score completed runs into results/registry.parquet.
+score_runs.py — score completed runs into results/registry.parquet.
 
 For every runs/<run_id>/ with manifest status=ok that is not yet in the registry,
 compute four metric families and APPEND long-format rows:

@@ -14,7 +14,7 @@ data acquisition, the run grid, scoring, and reporting.
 ```
 benchmark/
 ├── data/        catalog.yaml (dataset registry + sha256) · DATASETS.md   [raw/splits gitignored]
-├── configs/     phase1_matrix.yaml (the grid) + 21 generated per-experiment YAMLs
+├── configs/     experiment_matrix.yaml (the grid) + 21 generated per-experiment YAMLs
 ├── scripts/     download · split · gen-configs · run · score · build-report
 ├── results/     registry.parquet — the single source of truth (2,443 scored rows)
 └── reports/     html/ (interactive dashboard) · pdf/ (comprehensive report) · assets/

@@ -1,15 +1,14 @@
-# phase1_matrix.yaml — the Phase 1 experiment grid (source; gen_configs.py expands it)
+# experiment_matrix.yaml — the experiment grid (source; gen_configs.py expands it)
 # -----------------------------------------------------------------------------
 # One compact definition of "what runs against what". `gen_configs.py` reads this
 # and writes one YAML per (dataset × tool) into configs/, which the syndata
 # harness then globs. Edit here, regenerate — never hand-edit the expanded files.
 #
-# Compute caps come straight from the campaign plan's laptop budget (16 GB RAM):
+# Compute caps come from a 16 GB CPU-laptop budget:
 #   deep models subsample to <= 50k train rows, CTGAN epochs capped, MOSTLY AI
 #   max_sample_size ~40k. GaussianCopula / independent / SMOTE-NC run on full data.
 # -----------------------------------------------------------------------------
 
-phase: 1
 seeds: [42, 43, 44]                     # 3 seeds -> variance bands on every metric
 evaluators: [sdmetrics, mostlyai_qa]    # dual evaluator to avoid single-library bias
 

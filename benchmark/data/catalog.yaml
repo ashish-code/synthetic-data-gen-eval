@@ -1,5 +1,4 @@
 version: 1
-phase: 1
 updated: '2026-07-16'
 datasets:
   adult:

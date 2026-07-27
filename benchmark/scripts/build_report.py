@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-build_report.py — Phase 1 step 5b: regenerate reports/ from results/registry.parquet.
+build_report.py — regenerate reports/ from results/registry.parquet.
 
 The report is a PURE FUNCTION of the registry: re-running any experiment and
 re-scoring refreshes the report with zero manual edits. Reads NOTHING else.
 
 Outputs:
   reports/html/index.html   self-contained interactive dashboard (inline Chart.js)
-  reports/pdf/phase1_report.pdf   via headless Edge (skipped with a warning if absent)
+  reports/pdf/benchmark_dashboard.pdf   via headless Edge (skipped with a warning if absent)
 
 Usage:
     python scripts/build_report.py            # html + pdf
@@ -28,7 +28,7 @@ BENCH = Path(__file__).resolve().parents[1]
 REGISTRY = BENCH / "results" / "registry.parquet"
 ASSETS = BENCH / "reports" / "assets"
 HTML_OUT = BENCH / "reports" / "html" / "index.html"
-PDF_OUT = BENCH / "reports" / "pdf" / "phase1_report.pdf"
+PDF_OUT = BENCH / "reports" / "pdf" / "benchmark_dashboard.pdf"
 
 TOOL_ORDER = ["sdv_gaussiancopula", "sdv_ctgan", "mostlyai_argn", "mostlyai_argn_dp",
               "synthcity_tvae", "baseline_independent", "baseline_smotenc"]
@@ -128,7 +128,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Synthetic Data Bake-Off — Phase 1 Report</title>
+<title>Synthetic Data Generation — Tabular Benchmark</title>
 <style>
   :root {
     color-scheme: light;
@@ -191,10 +191,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <div class="wrap">
 
 <header class="hero">
-  <h1>Synthetic Data Generation — Phase 1 Bake-Off</h1>
+  <h1>Synthetic Data Generation — Tabular Benchmark</h1>
   <p class="lede">A free, CPU-only, reproducible benchmark of open synthetic-data tools on
   three public enterprise-shaped datasets — measuring whether synthetic data is
-  <b>useful</b>, <b>safe</b>, and <b>rule-compliant</b> enough to earn a funded Phase 2.</p>
+  <b>useful</b>, <b>safe</b>, and <b>rule-compliant</b> enough to trust for analytics,
+  ML augmentation, and safe data sharing.</p>
   <div class="meta">Generated __GENERATED__ · pure function of <code>results/registry.parquet</code> · seeds vary per run, variance shown where ≥2 seeds</div>
 </header>
 
@@ -272,23 +273,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <p class="lede">Everything above regenerates from one command. The harness (adapter-pattern
   synthesizers, config-driven experiments, append-only metric registry, this auto-report) is a
   reusable asset: adding a tool is one adapter file; adding a dataset is one catalog entry.
-  Phase 2 inherits it wholesale.</p>
+  Extending it to new modalities inherits all of it.</p>
   <div class="tiles" id="acceltiles"></div>
 </section>
 
 <section id="s8">
-  <h2><span class="idx">8</span>Phase 2 — the ask</h2>
-  <p class="lede">Phase 1 proves the method on a laptop. Phase 2 funds what a laptop cannot do:
-  GPU-scale models (NeMo Safe Synthesizer, full CTGAN/TVAE budgets), relational &amp; time-series
-  tracks, text and Q&amp;A generation with LLMs, DP epsilon sweeps, and credentialed enterprise
-  datasets — on cloud infrastructure with the same harness, registry, and report.</p>
+  <h2><span class="idx">8</span>Beyond tabular — future work</h2>
+  <p class="lede">This benchmark covers single-table tabular data on CPU. The natural next steps
+  reuse the <em>same</em> harness, registry, and reporting pipeline to go further:</p>
   <ol class="reco">
-    <li><b>Compute grounding:</b> Phase 1 consumed <span id="wallclock"></span> of laptop CPU for the grid so far —
-        the same grid is hours on one cloud GPU node, enabling 10× the models and seeds.</li>
-    <li><b>Deliverables:</b> full four-track benchmark (tabular · relational · text · Q&amp;A), DP sweep
-        curves, tool recommendation per business use-case, production integration guide.</li>
-    <li><b>De-risked:</b> the harness, evaluation protocol, and this reporting pipeline are already
-        built and validated — Phase 2 is scale, not invention.</li>
+    <li><b>Larger models, full budgets:</b> GPU-scale training (hosted safe-synthesizer services,
+        full-epoch CTGAN/TVAE, diffusion) with no subsampling caps. This benchmark consumed
+        <span id="wallclock"></span> of CPU for the grid — the same models are minutes on a GPU node.</li>
+    <li><b>New modalities:</b> relational / multi-table and time-series, then LLM-driven text and
+        Q&amp;A generation — the tracks this repository already scaffolds.</li>
+    <li><b>Deeper privacy:</b> a differential-privacy &epsilon; sweep to chart the full
+        privacy–utility curve, plus stronger membership- and attribute-inference attacks.</li>
   </ol>
 </section>
 
