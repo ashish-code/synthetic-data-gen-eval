@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "syndata"
+version = "0.1.0"
+description = "Synthetic data generation bake-off harness (tabular / text / Q&A)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "pyarrow>=14.0",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.0",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+# Core bake-off: SDV + MOSTLY AI + evaluation stack. Known to co-install on py3.11/3.12.
+core = [
+    "sdv>=1.37",            # BSL 1.1 — fine for internal use; legal review before client redistribution
+    "sdmetrics>=0.14",      # MIT — neutral evaluator
+    "mostlyai[local]>=6.1", # Apache-2.0 SDK, LOCAL mode
+    "mostlyai-qa>=1.5",
+    "imbalanced-learn>=0.12",
+]
+# anonymeter 1.0.0 (latest, Feb 2024) pins numpy<1.27 and python<3.12 — incompatible
+# with mostlyai (numpy>=2). Install in a SEPARATE py3.10/3.11 venv; the runner skips
+# anonymeter gracefully when absent and you can re-score saved synthetic.parquet later.
+privacy_attacks = ["anonymeter>=1.0"]
+# synthcity pins aggressively — prefer a dedicated venv for this extra.
+synthcity = ["synthcity>=0.2.11"]
+# Data acquisition for the 07_Benchmark campaign (Kaggle CLI + kagglehub).
+data = ["kaggle>=1.6", "kagglehub>=1.0"]
+# NeMo Data Designer OSS library; needs an LLM endpoint (build.nvidia.com or OpenAI-compatible).
+nemo = ["data-designer"]
+# dbldatagen runs on any pyspark, not only Databricks.
+spark = ["dbldatagen>=0.4", "pyspark>=3.5"]
+dev = ["pytest>=8.0", "ruff>=0.4", "nbstripout"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

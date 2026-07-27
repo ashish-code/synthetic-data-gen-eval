@@ -1,0 +1,42 @@
+# Quick first pass: 60k-row train subsample, capped budgets.
+# Purpose: end-to-end validation + first directional leaderboard.
+# The full run (configs/tabular_dataco.yaml) is the citable one.
+experiment: tabular_dataco_quick
+
+dataset:
+  processed_dir: data/processed
+  train_file: train.parquet
+  holdout_file: holdout.parquet
+  max_train_rows: 60000
+  target_classification: Late_delivery_risk
+  target_regression: Sales
+
+sample:
+  n_rows: null
+  random_state: 42
+
+synthesizers:
+  independent_baseline:
+    enabled: false  # already completed ok in results/; skip on re-run
+  smote_baseline:
+    target: Late_delivery_risk
+  sdv_gaussian_copula:
+    enabled: false  # already completed ok in results/; skip on re-run
+  mostlyai_argn:
+    max_training_time_min: 10
+    max_sample_size: 40000  # RAM-constrained host: pagefile OOM at 60k analysis
+
+evaluation:
+  fidelity: [sdmetrics_quality, mostlyai_qa]
+  utility:
+    protocol: tstr
+    model: lightgbm
+    tasks:
+      - {target: Late_delivery_risk, kind: classification, metric: auc}
+      - {target: Sales, kind: regression, metric: rmse}
+  privacy:
+    anonymeter: {n_attacks: 300}
+    distance_metrics: true
+
+output:
+  dir: results/tabular_dataco_quick

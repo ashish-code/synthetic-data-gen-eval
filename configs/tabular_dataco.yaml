@@ -1,0 +1,50 @@
+# Tabular bake-off on DataCo Supply Chain (~180k x 53)
+experiment: tabular_dataco
+
+dataset:
+  processed_dir: data/processed          # produced by scripts/ingest_data.py
+  train_file: train.parquet
+  holdout_file: holdout.parquet
+  target_classification: Late_delivery_risk
+  target_regression: Sales
+  # columns dropped at ingest (PII-masked, free-URL, constant, or leakage columns)
+  # kept here for transparency; enforcement happens in scripts/ingest_data.py
+
+sample:
+  n_rows: null            # null => match train size
+  random_state: 42
+
+synthesizers:              # name -> params ; names resolved via syndata.registry
+  sdv_gaussian_copula: {}
+  sdv_ctgan:
+    epochs: 100            # bump on GPU; slow on CPU for 53 cols
+    enabled: false         # opt-in: hours on CPU
+  sdv_tvae:
+    epochs: 100
+    enabled: false
+  mostlyai_argn:
+    max_training_time_min: 30
+  mostlyai_argn_dp:
+    max_training_time_min: 60
+    dp_max_epsilon: 10.0
+    enabled: false         # opt-in: DP costs fidelity; run once baselines are in
+  smote_baseline:
+    target: Late_delivery_risk
+  synthcity_ddpm:
+    n_iter: 1000
+    enabled: false         # requires .[synthcity] venv
+
+evaluation:
+  fidelity: [sdmetrics_quality, mostlyai_qa]
+  utility:
+    protocol: tstr
+    model: lightgbm
+    tasks:
+      - {target: Late_delivery_risk, kind: classification, metric: auc}
+      - {target: Sales, kind: regression, metric: rmse}
+  privacy:
+    anonymeter: {n_attacks: 500}
+    distance_metrics: true   # DCR/NNDR reported WITH health warning (arXiv:2505.01524)
+
+output:
+  dir: results/tabular_dataco

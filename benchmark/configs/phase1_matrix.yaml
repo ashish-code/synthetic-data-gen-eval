@@ -1,0 +1,86 @@
+# phase1_matrix.yaml — the Phase 1 experiment grid (source; gen_configs.py expands it)
+# -----------------------------------------------------------------------------
+# One compact definition of "what runs against what". `gen_configs.py` reads this
+# and writes one YAML per (dataset × tool) into configs/, which the syndata
+# harness then globs. Edit here, regenerate — never hand-edit the expanded files.
+#
+# Compute caps come straight from the campaign plan's laptop budget (16 GB RAM):
+#   deep models subsample to <= 50k train rows, CTGAN epochs capped, MOSTLY AI
+#   max_sample_size ~40k. GaussianCopula / independent / SMOTE-NC run on full data.
+# -----------------------------------------------------------------------------
+
+phase: 1
+seeds: [42, 43, 44]                     # 3 seeds -> variance bands on every metric
+evaluators: [sdmetrics, mostlyai_qa]    # dual evaluator to avoid single-library bias
+
+# Per-dataset facts the configs need (target + how big a train subsample deep models get).
+datasets:
+  adult:
+    split_dir: data/splits/adult
+    utility_target: income
+    deep_subsample: null                # 48k rows — small enough to train in full
+  creditcard_fraud:
+    split_dir: data/splits/creditcard_fraud
+    utility_target: Class
+    deep_subsample: 50000               # 285k rows — cap deep models to 50k train
+  dataco_supplychain:
+    split_dir: data/splits/dataco_supplychain
+    utility_target: Late_delivery_risk
+    deep_subsample: 50000               # 180k rows — cap deep models
+
+# Each tool: the harness backend id + default params. `family` groups them for
+# the report; `deep` marks models that honor deep_subsample; `enabled: false`
+# skips expansion (YData is an optional breadth check, off by default).
+tools:
+  sdv_gaussiancopula:
+    backend: sdv.gaussian_copula
+    family: statistical
+    deep: false
+    params: {}
+
+  sdv_ctgan:
+    backend: sdv.ctgan
+    family: gan
+    deep: true
+    params: { epochs: 100, batch_size: 500 }   # capped epochs for CPU
+
+  mostlyai_argn:
+    backend: mostlyai.tabular_argn
+    family: autoregressive
+    deep: true
+    params: { max_sample_size: 40000, differential_privacy: false }
+
+  mostlyai_argn_dp:                              # the privacy-dial demo (same model, DP on)
+    backend: mostlyai.tabular_argn
+    family: autoregressive
+    deep: true
+    params:
+      max_sample_size: 40000
+      differential_privacy: true
+      dp_epsilon: 5.0
+      dp_delta: 1.0e-5
+
+  synthcity_tvae:
+    backend: synthcity.tvae
+    family: vae
+    deep: true
+    params: { n_iter: 200 }
+
+  baseline_independent:                          # sample each column independently — the "trivial" floor
+    backend: baseline.independent_marginals
+    family: baseline
+    deep: false
+    params: {}
+
+  baseline_smotenc:                              # oversampling baseline for the imbalance story
+    backend: baseline.smote_nc
+    family: baseline
+    deep: false
+    params: { k_neighbors: 5 }
+
+  ydata_default:                                 # optional breadth check — off by default
+    backend: ydata.default
+    family: gan
+    deep: true
+    enabled: false
+    params: {}

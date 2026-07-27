@@ -1,0 +1,38 @@
+# --- data (immutable raw + derived; reproducible via benchmark/scripts) ---
+benchmark/data/raw/
+benchmark/data/interim/
+benchmark/data/splits/
+data/raw/
+data/processed/
+
+# --- run artifacts (regenerated locally; scored metrics live in registry.parquet) ---
+benchmark/runs/
+results/*
+!results/.gitkeep
+
+# NOTE: benchmark/results/registry.parquet IS committed (the scored source of truth).
+# Large intermediate HTML export from mostlyai-qa is not:
+model-report.html
+
+# --- python ---
+__pycache__/
+*.pyc
+*.egg-info/
+.venv*/
+build/
+dist/
+
+# --- notebooks ---
+.ipynb_checkpoints/
+
+# --- secrets ---
+.env
+*.key
+kaggle.json
+
+# --- logs / OS / editor ---
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

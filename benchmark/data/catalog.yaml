@@ -1,0 +1,146 @@
+version: 1
+phase: 1
+updated: '2026-07-16'
+datasets:
+  adult:
+    name: Adult / Census Income
+    domain: cross-industry
+    track: T1
+    vertical_story: Share analyst-ready data without exposing people.
+    access: open
+    license: CC BY 4.0 (UCI Machine Learning Repository)
+    source_url: https://archive.ics.uci.edu/dataset/2/adult
+    download:
+      method: http
+      files:
+      - url: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data
+        dest: raw/tabular/adult/adult.data
+      - url: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.test
+        dest: raw/tabular/adult/adult.test
+    read:
+      header: null
+      na_values:
+      - '?'
+      - ' ?'
+      skiprows_test: 1
+      strip_whitespace: true
+    columns:
+    - age
+    - workclass
+    - fnlwgt
+    - education
+    - education-num
+    - marital-status
+    - occupation
+    - relationship
+    - race
+    - sex
+    - capital-gain
+    - capital-loss
+    - hours-per-week
+    - native-country
+    - income
+    target: income
+    positive_class: '>50K'
+    categorical:
+    - workclass
+    - education
+    - marital-status
+    - occupation
+    - relationship
+    - race
+    - sex
+    - native-country
+    - income
+    numeric:
+    - age
+    - fnlwgt
+    - education-num
+    - capital-gain
+    - capital-loss
+    - hours-per-week
+    drop:
+    - fnlwgt
+    approx_rows: 48842
+    sha256:
+      adult.data: 5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d
+      adult.test: a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05
+  creditcard_fraud:
+    name: Credit Card Fraud Detection (ULB)
+    domain: finance
+    track: T1
+    vertical_story: Fix class imbalance + release safely.
+    access: kaggle
+    license: Database Contents License (DbCL v1.0) — see Kaggle dataset page
+    source_url: https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+    download:
+      method: kaggle
+      slug: mlg-ulb/creditcardfraud
+      files:
+      - dest: raw/tabular/creditcard_fraud/creditcard.csv
+    read:
+      header: 0
+      na_values: []
+    columns_note: Time, V1..V28, Amount, Class (V1..V28 are anonymized PCA features)
+    target: Class
+    positive_class: 1
+    categorical: []
+    numeric:
+    - Time
+    - Amount
+    drop: []
+    approx_rows: 284807
+    imbalance: ~0.172% positive (492 / 284807)
+    sha256:
+      creditcard.csv: 76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89
+  dataco_supplychain:
+    name: DataCo Smart Supply Chain
+    domain: retail-scm
+    track: T1
+    vertical_story: Realistic ops data that respects business rules.
+    access: kaggle
+    license: CC BY-SA 4.0 (per Kaggle dataset page — verify at download)
+    source_url: https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis
+    download:
+      method: kaggle
+      slug: shashwatwork/dataco-smart-supply-chain-for-big-data-analysis
+      files:
+      - dest: raw/tabular/dataco_supplychain/DataCoSupplyChainDataset.csv
+    read:
+      header: 0
+      encoding: latin-1
+      na_values:
+      - ''
+      - NA
+    target: Late_delivery_risk
+    positive_class: 1
+    drop:
+    - Product Description   # 100% null in source — no signal, breaks SMOTE median-fill
+    - Customer Email
+    - Customer Password
+    - Customer Fname
+    - Customer Lname
+    - Product Image
+    - Order Zipcode
+    - Customer Street
+    - Delivery Status
+    business_rules:
+    - id: sales_ge_zero
+      expr: Sales >= 0
+    - id: discount_range
+      expr: 0 <= `Order Item Discount Rate` <= 1
+    - id: profit_ratio_bounds
+      expr: -1 <= `Order Item Profit Ratio` <= 1
+    - id: shipping_nonneg
+      expr: '`Days for shipping (real)` >= 0 and `Days for shipment (scheduled)` >=
+        0'
+    - id: late_flag_consistency
+      expr: Late_delivery_risk in [0, 1]
+    approx_rows: 180519
+    sha256:
+      DataCoSupplyChainDataset.csv: fa6d022ed437155e1a2f0378710602848703c8a7f203f7ff5d77805bf8480aa6
+split:
+  holdout_frac: 0.2
+  stratify_on: target
+  seed: 42
+  format: parquet
