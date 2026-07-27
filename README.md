@@ -2,6 +2,10 @@
 
 **A reproducible, tool-neutral benchmark for tabular synthetic-data generation (SDG) — with a pluggable evaluation harness underneath it.**
 
+### ▶ [Live dashboard](https://ashish-code.github.io/synthetic-data-gen-eval/) · 📄 [Comprehensive report (PDF)](benchmark/reports/pdf/phase1_comprehensive_report.pdf)
+
+[![Interactive benchmark dashboard — stat tiles and the privacy–utility Pareto chart](docs/assets/dashboard-preview.png)](https://ashish-code.github.io/synthetic-data-gen-eval/)
+
 Synthetic data lets an organization share and augment its most restricted datasets without exposing the real records behind them. But *which* tool, and is the output actually **faithful**, **useful**, **private**, and **rule-compliant** enough to trust? This project answers that empirically: it runs a fair bake-off of seven open/free synthesizers across three public enterprise-shaped datasets and scores every result on four independent metric families — all on a CPU laptop, at zero licence cost, fully reproducible from pinned data and fixed seeds.
 
 It has two layers:

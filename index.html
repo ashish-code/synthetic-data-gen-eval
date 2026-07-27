@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>synthetic-data-gen-eval — SDG benchmark</title>
+<style>
+  :root{ color-scheme:light dark;
+    --bg:#f9f9f7; --surf:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --line:rgba(11,11,11,.10); --accent:#2a78d6; }
+  @media (prefers-color-scheme:dark){ :root{
+    --bg:#0d0d0d; --surf:#1a1a19; --ink:#fff; --ink2:#c3c2b7; --muted:#898781;
+    --line:rgba(255,255,255,.12); --accent:#3987e5; } }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:48px 20px 80px}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{font-size:30px;letter-spacing:-.01em;margin-bottom:8px}
+  p.lede{color:var(--ink2);max-width:66ch;font-size:17px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+  a.btn{display:inline-block;padding:11px 18px;border-radius:9px;border:1px solid var(--line);
+    background:var(--surf);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+  a.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  a.btn:hover{border-color:var(--accent)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:28px 0}
+  .tile{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .tile .v{font-size:24px;font-weight:650}.tile .k{color:var(--ink2);font-size:13px;margin-top:2px}
+  .shot{margin:28px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .shot img{display:block;width:100%;height:auto}
+  .foot{color:var(--muted);font-size:13px;margin-top:32px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>synthetic-data-gen-eval</h1>
+  <p class="lede">A reproducible, tool-neutral benchmark for tabular <b>synthetic-data generation</b> —
+  seven open synthesizers across three public datasets, scored on fidelity, utility, privacy, and
+  compliance, on a CPU laptop at zero licence cost.</p>
+
+  <div class="btns">
+    <a class="btn primary" href="benchmark/reports/html/index.html">📊 Interactive dashboard</a>
+    <a class="btn" href="benchmark/reports/pdf/phase1_comprehensive_report.pdf">📄 Comprehensive report (PDF)</a>
+    <a class="btn" href="https://github.com/ashish-code/synthetic-data-gen-eval">⌨︎ Source on GitHub</a>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="v">3</div><div class="k">public datasets</div></div>
+    <div class="tile"><div class="v">7</div><div class="k">tools &amp; baselines</div></div>
+    <div class="tile"><div class="v">63</div><div class="k">scored runs</div></div>
+    <div class="tile"><div class="v">4</div><div class="k">metric families</div></div>
+    <div class="tile"><div class="v">$0</div><div class="k">licence &amp; cloud</div></div>
+  </div>
+
+  <a class="shot" href="benchmark/reports/html/index.html">
+    <img src="docs/assets/dashboard-preview.png" alt="Preview of the interactive benchmark dashboard: stat tiles and the privacy–utility Pareto chart">
+  </a>
+
+  <p class="foot">Every figure is a pure function of <code>benchmark/results/registry.parquet</code>.
+  Best-in-class result: MOSTLY AI's autoregressive model (top fidelity, near-real utility,
+  membership-inference at chance). See the report for the full analysis.</p>
+</div>
+</body>
+</html>
