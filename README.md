@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="docs/banner.svg" alt="Synthetic Data · Gen + Eval — reproducible tabular synthetic-data benchmark" width="100%">
+</div>
+
 # synthetic-data-gen-eval
 
 **A reproducible, tool-neutral benchmark for tabular synthetic-data generation (SDG) — with a pluggable evaluation harness underneath it.**
