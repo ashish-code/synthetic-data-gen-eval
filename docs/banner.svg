@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1120"/><stop offset="1" stop-color="#111C33"/></linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.45" r="0.5"><stop offset="0" stop-color="#38BDF8" stop-opacity="0.28"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="16" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="1197" height="297" rx="15" fill="none" stroke="#38BDF8" stroke-opacity="0.22"/>
+  <rect x="64" y="70" width="4" height="150" rx="2" fill="#38BDF8"/>
+  <text x="88" y="86" fill="#38BDF8" font-size="15" font-weight="700" letter-spacing="3.2">TABULAR SDG · REPRODUCIBLE BENCHMARK</text>
+  <text x="86" y="150" fill="#F4F7FB" font-size="40" font-weight="800" letter-spacing="0.5">Synthetic Data · Gen + Eval</text>
+  <text x="88" y="192" fill="#9AA7BD" font-size="21">A reproducible, tool-neutral benchmark for tabular</text><text x="88" y="219" fill="#9AA7BD" font-size="21">synthetic data — scored on fidelity · utility · privacy.</text>
+  <g font-size="15" font-weight="600" fill="#C7D2E4"><g><rect x="88" y="244" width="94" height="30" rx="15" fill="#18233A" stroke="#38BDF8" stroke-opacity="0.45"/><text x="135" y="264" text-anchor="middle">Fidelity</text></g><g><rect x="192" y="244" width="85" height="30" rx="15" fill="#18233A" stroke="#38BDF8" stroke-opacity="0.45"/><text x="234.5" y="264" text-anchor="middle">Utility</text></g><g><rect x="287" y="244" width="85" height="30" rx="15" fill="#18233A" stroke="#38BDF8" stroke-opacity="0.45"/><text x="329.5" y="264" text-anchor="middle">Privacy</text></g><g><rect x="382" y="244" width="77" height="30" rx="15" fill="#18233A" stroke="#38BDF8" stroke-opacity="0.45"/><text x="420.5" y="264" text-anchor="middle">Pareto</text></g><g><rect x="469" y="244" width="126" height="30" rx="15" fill="#18233A" stroke="#38BDF8" stroke-opacity="0.45"/><text x="532" y="264" text-anchor="middle">Reproducible</text></g></g>
+  <g>
+      <g stroke="#3a465e" stroke-width="2" stroke-linecap="round"><path d="M880,60 L880,240"/><path d="M880,240 L1150,240"/></g>
+      <circle cx="905" cy="210" r="4.5" fill="#5b6b86"/><circle cx="940" cy="196" r="4.5" fill="#5b6b86"/><circle cx="980" cy="205" r="4.5" fill="#5b6b86"/><circle cx="1010" cy="185" r="4.5" fill="#5b6b86"/><circle cx="1050" cy="198" r="4.5" fill="#5b6b86"/><circle cx="1075" cy="175" r="4.5" fill="#5b6b86"/><circle cx="1100" cy="205" r="4.5" fill="#5b6b86"/><circle cx="955" cy="168" r="4.5" fill="#5b6b86"/><circle cx="1035" cy="160" r="4.5" fill="#5b6b86"/><circle cx="1120" cy="182" r="4.5" fill="#5b6b86"/><circle cx="990" cy="150" r="4.5" fill="#5b6b86"/><circle cx="1065" cy="150" r="4.5" fill="#5b6b86"/>
+      <path d="M888,196 L930,150 L985,120 L1050,102 L1130,92" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.65"/>
+      <circle cx="888" cy="196" r="5.5" fill="#38BDF8"/><circle cx="930" cy="150" r="5.5" fill="#38BDF8"/><circle cx="985" cy="120" r="5.5" fill="#38BDF8"/><circle cx="1050" cy="102" r="5.5" fill="#38BDF8"/><circle cx="1130" cy="92" r="5.5" fill="#38BDF8"/>
+    </g>
+</svg>
