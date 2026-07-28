@@ -19,6 +19,22 @@ It has two layers:
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    D[(Real tabular<br/>datasets)] --> GEN[SDG models<br/>CTGAN / TVAE / ...]
+    GEN --> SYN[(Synthetic data)]
+    D --> EVAL[Evaluation harness]
+    SYN --> EVAL
+    EVAL --> F[Fidelity]
+    EVAL --> U[Utility]
+    EVAL --> P[Privacy]
+    F --> R[Scorecard +<br/>privacy-utility Pareto]
+    U --> R
+    P --> R
+```
+
 ## Headline results
 
 Mean across the three datasets and three seeds (higher fidelity/utility is better; membership-inference AUC closer to **0.50** = safer; exact-match and fit-time lower is better):
